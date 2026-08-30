@@ -25,6 +25,44 @@
       "label": "Processed PDF"
     }
   ],
+  "options": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": "Title",
+      "placeholder": "Document Title"
+    },
+    {
+      "id": "author",
+      "type": "text",
+      "label": "Author",
+      "placeholder": "Author Name"
+    },
+    {
+      "id": "subject",
+      "type": "text",
+      "label": "Subject",
+      "placeholder": "Document Subject"
+    },
+    {
+      "id": "keywords",
+      "type": "text",
+      "label": "Keywords",
+      "placeholder": "comma, separated, keywords"
+    },
+    {
+      "id": "producer",
+      "type": "text",
+      "label": "Producer",
+      "placeholder": "PDF Producer"
+    },
+    {
+      "id": "creator",
+      "type": "text",
+      "label": "Creator",
+      "placeholder": "Creator Application"
+    }
+  ],
   "supportedFormats": [
     "pdf"
   ],

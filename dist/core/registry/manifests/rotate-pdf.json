@@ -25,6 +25,19 @@
       "label": "Processed PDF"
     }
   ],
+  "options": [
+    {
+      "id": "angle",
+      "type": "select",
+      "label": "Rotation Angle",
+      "options": [
+        "90 Degrees Clockwise",
+        "180 Degrees",
+        "90 Degrees Counter-Clockwise"
+      ],
+      "defaultValue": "90 Degrees Clockwise"
+    }
+  ],
   "supportedFormats": [
     "pdf"
   ],

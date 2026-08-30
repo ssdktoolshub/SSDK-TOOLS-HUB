@@ -2,46 +2,50 @@
   "name": "Merge PDF",
   "slug": "merge-pdf",
   "category": "📄 PDF Tools",
-  "description": "Combine multiple PDFs into one.",
+  "description": "Combine multiple PDF files into a single document instantly and securely in your browser.",
   "keywords": [
-    "PDF",
-    "Editing & Manipulation"
+    "merge pdf",
+    "combine pdf",
+    "join pdf"
   ],
   "inputs": [
     {
-      "id": "inputData",
-      "type": "text",
-      "label": "Input Data"
+      "id": "pdfFiles",
+      "type": "file",
+      "label": "Upload PDFs",
+      "accept": "application/pdf"
     }
   ],
+  "options": [],
   "outputs": [
     {
-      "id": "outputData",
-      "type": "text",
-      "label": "Output Result"
+      "id": "resultPdf",
+      "type": "file",
+      "label": "Merged PDF"
     }
   ],
   "supportedFormats": [
-    "txt"
+    "pdf"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Fast browser-side processing",
+    "No file upload to server",
+    "Secure and private",
+    "Unlimited merging"
   ],
   "faq": [
     {
-      "question": "How to use Merge PDF?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
+      "question": "How do I merge PDFs?",
+      "answer": "Drag and drop all your PDF files into the upload area, reorder them if necessary, and click the Process button to merge them."
     },
     {
-      "question": "Is Merge PDF free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Are my files secure?",
+      "answer": "Yes, everything runs directly in your browser. No files are uploaded to any remote server."
     }
   ],
   "seo": {
-    "title": "Merge PDF | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online Merge PDF. Combine multiple PDFs into one."
+    "title": "Merge PDF | Combine PDFs Online Free | SSDK TOOLS HUB",
+    "description": "Use the best free online Merge PDF tool. Combine multiple PDF documents into one instantly without uploading them."
   },
   "relatedTools": [],
   "version": "1.0.0"

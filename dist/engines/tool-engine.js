@@ -589,6 +589,12 @@ export class ToolEngine {
         rawInputs.toolInput = this.currentFile;
       }
 
+      // Pass all active PDF files for multi-file tools
+      const pdfEngine = this.core.getEngine("pdf");
+      if (pdfEngine && pdfEngine.activeFiles && pdfEngine.activeFiles.length > 0) {
+        rawInputs.pdfFiles = pdfEngine.activeFiles;
+      }
+
       // Sanitize inputs (DOMPurify if available or simple escape)
       const inputs = {};
       for (const [key, value] of Object.entries(rawInputs)) {

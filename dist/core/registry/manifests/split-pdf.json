@@ -2,46 +2,58 @@
   "name": "Split PDF",
   "slug": "split-pdf",
   "category": "📄 PDF Tools",
-  "description": "Split a PDF into pages.",
+  "description": "Extract specific pages or split your PDF into a smaller document instantly in your browser.",
   "keywords": [
-    "PDF",
-    "Editing & Manipulation"
+    "split pdf",
+    "extract pages",
+    "divide pdf"
   ],
   "inputs": [
     {
-      "id": "inputData",
+      "id": "pdfFiles",
+      "type": "file",
+      "label": "Upload PDF",
+      "accept": "application/pdf"
+    }
+  ],
+  "options": [
+    {
+      "id": "pageRange",
       "type": "text",
-      "label": "Input Data"
+      "label": "Page Range (e.g., 1-5, 8, 11-13)",
+      "placeholder": "1-5",
+      "defaultValue": "1"
     }
   ],
   "outputs": [
     {
-      "id": "outputData",
-      "type": "text",
-      "label": "Output Result"
+      "id": "resultPdf",
+      "type": "file",
+      "label": "Split PDF"
     }
   ],
   "supportedFormats": [
-    "txt"
+    "pdf"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Fast browser-side processing",
+    "No file upload to server",
+    "Secure and private",
+    "Custom page ranges"
   ],
   "faq": [
     {
-      "question": "How to use Split PDF?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
+      "question": "How do I split a PDF?",
+      "answer": "Upload your PDF, enter the page numbers you want to extract (like '1-5' or '2,4,6'), and click Process."
     },
     {
-      "question": "Is Split PDF free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Are my files secure?",
+      "answer": "Yes, everything runs directly in your browser. No files are uploaded to any remote server."
     }
   ],
   "seo": {
-    "title": "Split PDF | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online Split PDF. Split a PDF into pages."
+    "title": "Split PDF | Extract PDF Pages Online Free | SSDK TOOLS HUB",
+    "description": "Use the best free online Split PDF tool. Extract specific pages from a PDF document instantly without uploading."
   },
   "relatedTools": [],
   "version": "1.0.0"

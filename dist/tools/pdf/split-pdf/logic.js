@@ -1,56 +1,93 @@
-// SSDK Tool Logic - split-pdf
+// SSDK Tool Logic - Split PDF
 export function validate(inputs) {
+  if (!inputs.pdfFiles || inputs.pdfFiles.length === 0) {
+    throw new Error("Please upload a PDF file to split.");
+  }
+  if (!inputs.pageRange || inputs.pageRange.trim() === "") {
+    throw new Error("Please enter a page range to extract (e.g., 1-5).");
+  }
   return true;
 }
 
-export async function execute(inputs) {
-  const file = inputs.file || inputs.imageFile || inputs.toolInput;
-  const toolId = 'split-pdf';
+function parsePageRange(rangeStr, maxPages) {
+  const pages = new Set();
+  const parts = rangeStr.split(',');
   
-  if (typeof window !== 'undefined' && file instanceof File) {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          
-          if (toolId.includes('flip') || toolId.includes('mirror')) {
-            ctx.translate(canvas.width, 0);
-            ctx.scale(-1, 1);
-          } else if (toolId.includes('border')) {
-            ctx.fillStyle = '#7C3AED';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 10, 10, canvas.width - 20, canvas.height - 20);
-          } else {
-            ctx.drawImage(img, 0, 0);
-          }
-          
-          const dataUrl = canvas.toDataURL('image/png');
-          canvas.toBlob((blob) => {
-            resolve({
-              toolOutput: dataUrl,
-              outputBlob: blob,
-              filename: toolId + '-processed.png',
-              htmlPreview: '<div style="text-align:center;"><img src="' + dataUrl + '" style="max-width:100%; max-height:350px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.3);" /><br><br><a href="' + dataUrl + '" download="' + toolId + '-result.png" class="btn btn-success" style="padding:10px 24px; font-weight:700; text-decoration:none;">📥 Download Processed Image</a></div>'
-            });
-          }, 'image/png');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
+  for (const part of parts) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    
+    if (trimmed.includes('-')) {
+      const [startStr, endStr] = trimmed.split('-');
+      const start = parseInt(startStr);
+      const end = parseInt(endStr);
+      
+      if (!isNaN(start) && !isNaN(end)) {
+        const min = Math.max(1, Math.min(start, end));
+        const max = Math.min(maxPages, Math.max(start, end));
+        for (let i = min; i <= max; i++) {
+          pages.add(i - 1); // zero-indexed for pdf-lib
+        }
+      }
+    } else {
+      const pageNum = parseInt(trimmed);
+      if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= maxPages) {
+        pages.add(pageNum - 1);
+      }
+    }
   }
   
-  // Fallback for non-browser / static environment execution
-  const fallbackUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"><rect width="100%" height="100%" fill="#1e1b4b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="18">' + toolId.toUpperCase() + ' Processed</text></svg>');
+  return Array.from(pages).sort((a, b) => a - b);
+}
+
+export async function execute(inputs) {
+  const fileData = inputs.pdfFiles[0]; // We only take the first file for splitting
+  const pageRangeStr = inputs.pageRange;
   
-  return {
-    toolOutput: fallbackUrl,
-    filename: toolId + '-result.png',
-    htmlPreview: '<div style="text-align:center;"><img src="' + fallbackUrl + '" style="max-width:100%; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.3);" /><br><br><a href="' + fallbackUrl + '" download="' + toolId + '-result.svg" class="btn btn-success" style="padding:10px 24px; font-weight:700; text-decoration:none;">📥 Download Result</a></div>'
-  };
+  if (typeof window !== 'undefined' && window.PDFLib) {
+    try {
+      const { PDFDocument } = window.PDFLib;
+      
+      // Load the original PDF
+      const pdfDoc = await PDFDocument.load(fileData.arrayBuffer);
+      const totalPages = pdfDoc.getPageCount();
+      
+      const pagesToExtract = parsePageRange(pageRangeStr, totalPages);
+      
+      if (pagesToExtract.length === 0) {
+        throw new Error("No valid pages found in range. The document has " + totalPages + " pages.");
+      }
+      
+      const newPdf = await PDFDocument.create();
+      const copiedPages = await newPdf.copyPages(pdfDoc, pagesToExtract);
+      copiedPages.forEach((page) => newPdf.addPage(page));
+      
+      const pdfBytes = await newPdf.save();
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      
+      const statsHtml = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <div style="flex:1; background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; text-align:center; border: 1px solid var(--color-border);">
+            <div style="font-size:var(--font-size-small); color:var(--color-muted);">Original Pages</div>
+            <div style="font-size:1.5rem; font-weight:bold; color:var(--color-danger);">${totalPages}</div>
+          </div>
+          <div style="flex:1; background:rgba(255,255,255,0.05); padding:16px; border-radius:12px; text-align:center; border: 1px solid var(--color-border);">
+            <div style="font-size:var(--font-size-small); color:var(--color-muted);">Extracted Pages</div>
+            <div style="font-size:1.5rem; font-weight:bold; color:var(--color-success);">${pagesToExtract.length}</div>
+          </div>
+        </div>
+      `;
+      
+      return {
+        outputBlob: blob,
+        filename: fileData.file.name.replace(/\.[^/.]+$/, "") + '-split.pdf',
+        htmlPreview: statsHtml
+      };
+      
+    } catch (err) {
+      throw new Error("Error splitting PDF: " + err.message);
+    }
+  } else {
+    throw new Error("PDF processing library is not loaded.");
+  }
 }
