@@ -2,46 +2,65 @@
   "name": "JSON Formatter",
   "slug": "json-formatter",
   "category": "🛠 Developer Tools",
-  "description": "Format, validate, and minify JSON instantly.",
+  "description": "Format, validate, parse, and beautify JSON code instantly in your browser.",
   "keywords": [
-    "Developer",
-    "Formatters & Parsers"
+    "json formatter",
+    "json parser",
+    "json validator",
+    "beautify json",
+    "developer tools"
   ],
   "inputs": [
     {
-      "id": "inputData",
+      "id": "toolInput",
       "type": "text",
-      "label": "Input Data"
+      "label": "Input JSON",
+      "placeholder": "Paste your messy JSON here..."
+    }
+  ],
+  "options": [
+    {
+      "id": "indent",
+      "type": "select",
+      "label": "Indentation",
+      "options": [
+        "2 Spaces",
+        "4 Spaces",
+        "Tab",
+        "Minify"
+      ],
+      "defaultValue": "2 Spaces"
     }
   ],
   "outputs": [
     {
-      "id": "outputData",
+      "id": "toolOutput",
       "type": "text",
-      "label": "Output Result"
+      "label": "Formatted JSON"
     }
   ],
   "supportedFormats": [
-    "txt"
+    "json"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Instant client-side formatting",
+    "Syntax validation",
+    "Minification support",
+    "Secure offline processing"
   ],
   "faq": [
     {
-      "question": "How to use JSON Formatter?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
+      "question": "Does this tool upload my JSON?",
+      "answer": "No. All formatting runs entirely inside your browser. No data is sent to our servers, making it 100% safe for sensitive API keys and secrets."
     },
     {
-      "question": "Is JSON Formatter free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Can I minify JSON?",
+      "answer": "Yes, just select 'Minify' from the Indentation options."
     }
   ],
   "seo": {
-    "title": "JSON Formatter | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online JSON Formatter. Format, validate, and minify JSON instantly."
+    "title": "JSON Formatter & Validator | Secure Client-Side | SSDK TOOLS HUB",
+    "description": "Format, beautify, and validate JSON online for free. Secure client-side processing."
   },
   "relatedTools": [],
   "version": "1.0.0"

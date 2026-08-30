@@ -2,46 +2,59 @@
   "name": "UUID Generator",
   "slug": "uuid-generator",
   "category": "🛠 Developer Tools",
-  "description": "Generate RFC4122 compliant UUIDs.",
+  "description": "Generate bulk Version 4 UUIDs (Universally Unique Identifiers) instantly.",
   "keywords": [
-    "Developer",
-    "Generators"
+    "uuid",
+    "guid",
+    "generator",
+    "unique identifier",
+    "developer tools"
   ],
-  "inputs": [
+  "inputs": [],
+  "options": [
     {
-      "id": "inputData",
-      "type": "text",
-      "label": "Input Data"
+      "id": "count",
+      "type": "number",
+      "label": "Number of UUIDs to generate",
+      "defaultValue": 5
+    },
+    {
+      "id": "uppercase",
+      "type": "checkbox",
+      "label": "Uppercase",
+      "defaultValue": false
+    },
+    {
+      "id": "noHyphens",
+      "type": "checkbox",
+      "label": "Remove Hyphens",
+      "defaultValue": false
     }
   ],
   "outputs": [
     {
-      "id": "outputData",
+      "id": "toolOutput",
       "type": "text",
-      "label": "Output Result"
+      "label": "Generated UUIDs"
     }
   ],
   "supportedFormats": [
     "txt"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Generates cryptographically secure v4 UUIDs",
+    "Bulk generation",
+    "Format options (uppercase, no hyphens)"
   ],
   "faq": [
     {
-      "question": "How to use UUID Generator?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
-    },
-    {
-      "question": "Is UUID Generator free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Are these UUIDs secure?",
+      "answer": "Yes, they are generated using the browser's crypto API which provides cryptographically strong random values."
     }
   ],
   "seo": {
-    "title": "UUID Generator | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online UUID Generator. Generate RFC4122 compliant UUIDs."
+    "title": "UUID / GUID Generator | Secure & Free | SSDK TOOLS HUB",
+    "description": "Generate cryptographically secure v4 UUIDs / GUIDs in bulk instantly for free."
   },
   "relatedTools": [],
   "version": "1.0.0"

@@ -2,46 +2,59 @@
   "name": "Base64 Encode/Decode",
   "slug": "base64-encode-decode",
   "category": "🛠 Developer Tools",
-  "description": "Encode or decode Base64 text string.",
+  "description": "Quickly encode text to Base64 or decode Base64 back into text string securely in your browser.",
   "keywords": [
-    "Developer",
-    "Encoders & Decoders"
+    "base64",
+    "encode",
+    "decode",
+    "converter",
+    "developer tools"
   ],
   "inputs": [
     {
-      "id": "inputData",
+      "id": "toolInput",
       "type": "text",
-      "label": "Input Data"
+      "label": "Input Text / Base64",
+      "placeholder": "Enter text to encode, or base64 to decode..."
+    }
+  ],
+  "options": [
+    {
+      "id": "mode",
+      "type": "select",
+      "label": "Action",
+      "options": [
+        "Encode to Base64",
+        "Decode from Base64"
+      ],
+      "defaultValue": "Encode to Base64"
     }
   ],
   "outputs": [
     {
-      "id": "outputData",
+      "id": "toolOutput",
       "type": "text",
-      "label": "Output Result"
+      "label": "Result"
     }
   ],
   "supportedFormats": [
     "txt"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Instant client-side encoding/decoding",
+    "Supports Unicode and special characters",
+    "Offline capable",
+    "Secure processing"
   ],
   "faq": [
     {
-      "question": "How to use Base64 Encode/Decode?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
-    },
-    {
-      "question": "Is Base64 Encode/Decode free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Is this tool secure?",
+      "answer": "Yes. This tool uses standard JavaScript Web APIs to encode/decode locally. It does not communicate with any backend server."
     }
   ],
   "seo": {
-    "title": "Base64 Encode/Decode | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online Base64 Encode/Decode. Encode or decode Base64 text string."
+    "title": "Base64 Encoder and Decoder | Free Online Tool | SSDK TOOLS HUB",
+    "description": "Best free online Base64 Encode and Decode tool. Instantly convert text to Base64 or decode Base64 securely."
   },
   "relatedTools": [],
   "version": "1.0.0"

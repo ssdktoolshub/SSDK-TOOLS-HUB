@@ -2,46 +2,63 @@
   "name": "Case Converter",
   "slug": "case-converter",
   "category": "🔤 Text Tools",
-  "description": "UPPER, lower, Title case.",
+  "description": "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case, etc.",
   "keywords": [
-    "Text",
-    "Formatting & Analysis"
+    "case converter",
+    "uppercase",
+    "lowercase",
+    "title case"
   ],
   "inputs": [
     {
-      "id": "inputData",
+      "id": "toolInput",
       "type": "text",
-      "label": "Input Data"
+      "label": "Input Text",
+      "placeholder": "Type or paste your text here..."
+    }
+  ],
+  "options": [
+    {
+      "id": "caseType",
+      "type": "select",
+      "label": "Convert To",
+      "options": [
+        "UPPERCASE",
+        "lowercase",
+        "Title Case",
+        "Sentence case",
+        "camelCase",
+        "snake_case",
+        "kebab-case",
+        "PascalCase"
+      ],
+      "defaultValue": "UPPERCASE"
     }
   ],
   "outputs": [
     {
-      "id": "outputData",
+      "id": "toolOutput",
       "type": "text",
-      "label": "Output Result"
+      "label": "Converted Text"
     }
   ],
   "supportedFormats": [
     "txt"
   ],
   "features": [
-    "Fast and secure processing",
-    "Works entirely in your browser",
-    "No data is sent to the server"
+    "Instant real-time conversion",
+    "Supports multiple programming casings",
+    "Works entirely offline"
   ],
   "faq": [
     {
-      "question": "How to use Case Converter?",
-      "answer": "Enter your input in the provided field and click process to generate the result."
-    },
-    {
-      "question": "Is Case Converter free?",
-      "answer": "Yes, completely free with no limits."
+      "question": "Does it support programming cases like camelCase?",
+      "answer": "Yes, we support camelCase, snake_case, kebab-case, and PascalCase."
     }
   ],
   "seo": {
-    "title": "Case Converter | Free Online Tool | SSDK TOOLS HUB",
-    "description": "Use the best free online Case Converter. UPPER, lower, Title case."
+    "title": "Case Converter | Uppercase, Lowercase, Title Case | SSDK TOOLS HUB",
+    "description": "Convert text instantly to UPPERCASE, lowercase, Title Case, camelCase and more with this free online text tool."
   },
   "relatedTools": [],
   "version": "1.0.0"
